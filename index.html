@@ -308,17 +308,15 @@ function getBookingSlotsForDate(d) {
     if (!d) return ["12:30", "13:30", "14:30", "15:30"];
     const dt = new Date(d + "T00:00:00");
     const day = dt.getDay(); // 0: Minggu, 6: Sabtu
-    if (day === 0) return []; // Minggu tutup
     if (day === 6) return ["12:30", "13:30"]; // Sabtu tutup 14:30
-    return ["12:30", "13:30", "14:30", "15:30"]; // Senin-Jumat
+    return ["12:30", "13:30", "14:30", "15:30"]; // Senin-Jumat & Minggu tetap buka
   } else {
     // MULAI 25 DESEMBER 2026: Full Day Pagi - Sore
     if (!d) return ["08:30", "09:30", "10:30", "13:30", "14:30", "15:30"];
     const dt = new Date(d + "T00:00:00");
     const day = dt.getDay(); // 0: Minggu, 6: Sabtu
-    if (day === 0) return []; // Minggu tutup
     if (day === 6) return ["08:30", "09:30", "10:30", "13:30"]; // Sabtu tutup 14:30, slot terakhir 13:30
-    return ["08:30", "09:30", "10:30", "13:30", "14:30", "15:30"]; // Senin-Jumat (slot terakhir 15:30-16:30)
+    return ["08:30", "09:30", "10:30", "13:30", "14:30", "15:30"]; // Senin-Jumat & Minggu tetap buka (slot terakhir 15:30-16:30)
   }
 }
 const LAYANAN = ["Service rutin", "Express (di bawah 30 menit)", "Garansi", "Cek baterai / kelistrikan", "Penggantian sparepart", "Lainnya"];
@@ -457,7 +455,7 @@ function getFormObj(containerId) {
   return res;
 }
 
-/* Daftar Site (Paten CDG) */
+/* Daftar Site (Paten JTR) */
 const DEFAULT_SITE = "JTR";
 let sites = ["JTR"];
 let sitePins = ld("sq_site_pins", {});
@@ -1420,7 +1418,7 @@ function logoutRole() {
 }
 
 function openSiteModal() {
-  // Cabang telah dipatenkan ke CDG
+  // Cabang telah dipatenkan ke JTR
 }
 
 function closeSiteModal() {
